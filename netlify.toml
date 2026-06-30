@@ -1,0 +1,14 @@
+# Configuration Netlify · site 100% statique (aucun build)
+# Dans Netlify, règle "Base directory" sur : web-hylsstudio/familly-budget
+# (Netlify lira alors ce fichier, situé dans ce dossier.)
+
+[build]
+  publish = "."
+
+# En-têtes de sécurité (sans CSP pour ne pas bloquer esm.sh / Supabase)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
